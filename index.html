@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DG Financeiro</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>DG Financeiro</h1>
+  <p>Controle bancos, cartões, dívidas e comprovantes</p>
+</header>
+
+<main>
+  <section class="cards">
+    <div class="card verde">
+      <h3>Entradas</h3>
+      <p id="totalEntradas">R$ 0,00</p>
+    </div>
+
+    <div class="card vermelho">
+      <h3>Saídas</h3>
+      <p id="totalSaidas">R$ 0,00</p>
+    </div>
+
+    <div class="card amarelo">
+      <h3>Cartões/Dívidas</h3>
+      <p id="totalDividas">R$ 0,00</p>
+    </div>
+
+    <div class="card azul">
+      <h3>Saldo Final</h3>
+      <p id="saldoFinal">R$ 0,00</p>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>Importar extrato</h2>
+
+    <input type="text" id="nomeBanco" placeholder="Nome do banco: Banco do Brasil, Nubank, Sicoob...">
+    <input type="file" id="arquivoExtrato" accept=".csv,.ofx,.txt">
+
+    <button onclick="importarArquivo()">Importar extrato</button>
+    <button class="limpar" onclick="limparTudo()">Limpar tudo</button>
+
+    <p class="aviso">Aceita CSV ou OFX. O extrato será usado apenas para somar os valores.</p>
+  </section>
+
+  <section class="box">
+    <h2>Adicionar cartão, dívida ou comprovante</h2>
+
+    <form id="formDivida">
+      <input type="text" id="descricaoDivida" placeholder="Ex: Cartão Nubank, cartão BB, empréstimo">
+      <input type="number" id="valorDivida" placeholder="Valor que devo" step="0.01">
+
+      <select id="tipoDivida">
+        <option value="Cartão de crédito">Cartão de crédito</option>
+        <option value="Empréstimo">Empréstimo</option>
+        <option value="Parcela">Parcela</option>
+        <option value="Comprovante">Comprovante</option>
+        <option value="Outro">Outro</option>
+      </select>
+
+      <input type="file" id="arquivoDivida" accept="image/*,.pdf">
+
+      <button>Salvar</button>
+    </form>
+
+    <p class="aviso">Você pode anexar imagem ou PDF.</p>
+  </section>
+
+  <section class="graficos">
+    <div class="box">
+      <h2>Entradas x Saídas</h2>
+      <canvas id="graficoResumo"></canvas>
+    </div>
+
+    <div class="box">
+      <h2>Resumo por banco</h2>
+      <canvas id="graficoBancos"></canvas>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>Cartões, dívidas e arquivos</h2>
+    <div id="listaDividas"></div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
